@@ -1,0 +1,24 @@
+# Binaries
+bin/
+cert-warden
+*.exe
+
+# Dependencies
+vendor/
+
+# Build artifacts
+*.test
+*.out
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Config with secrets — never commit these
+*.local.yaml
+.env

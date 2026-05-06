@@ -1,0 +1,43 @@
+# Certificate monitoring interval (golang duration string).
+# Default: 24h (check every 24 hours).
+checkInterval: 24h
+
+# Alert thresholds — days before expiry that trigger each level.
+notifyOnExpiry:   7   # trigger "expiry" alert 7 days before cert expires
+notifyOnWarning: 14  # trigger "warning" alert 14 days before expiry
+notifyOnCritical: 3  # trigger "critical" alert 3 days before expiry
+
+# ── Hosts to monitor ──────────────────────────────────────────────────────
+hosts:
+  - host: github.com:443
+    name: GitHub
+
+  - host: google.com:443
+    name: Google
+
+  - host: your-internal-api.example.com:443
+    name: Internal API
+
+# ── Alert channels ─────────────────────────────────────────────────────────
+notifiers:
+  # Generic webhook (generic HTTP POST — works with PagerDuty, OpsGenie, etc.)
+  - type: webhook
+    url: https://your-webhook-endpoint.com/alert
+
+  # Email alert (requires SMTP credentials)
+  - type: email
+    to:      ops@example.com
+    from:    cert-alerts@example.com
+    smtpHost: smtp.example.com
+    smtpPort: 587
+    smtpUser: cert-alerts@example.com
+    smtpPass: changeme
+
+  # Slack incoming webhook
+  - type: slack
+    url: https://hooks.slack.com/services/YOUR/WEBHOOK/URL
+
+# ── Output options ─────────────────────────────────────────────────────────
+output:
+  format: text   # "text" for human-readable, "json" for machine output
+  color:  true   # ANSI colour in terminal output
